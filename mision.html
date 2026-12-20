@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misión AI Flu: Espejo mágico</title>
+<style>
+  :root { color-scheme: light; --texto: #1d1d24; --suave: #5b5b6b; --linea: #e2e2ea; --acento: #c2560a; }
+  body { margin: 0; color: var(--texto); background: #fafafc;
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 22px 80px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 24px; margin: 44px 0 10px; padding-top: 10px; border-top: 1px solid var(--linea); }
+  h3 { font-size: 19px; margin: 26px 0 8px; }
+  p { margin: 0 0 12px; }
+  .sub { color: var(--suave); margin-bottom: 22px; }
+  .pendiente { background: #fff2a8; padding: 0 4px; border-radius: 3px; }
+  .boton { display: inline-block; background: var(--acento); color: #fff; text-decoration: none; font-weight: 700;
+           padding: 12px 24px; border-radius: 10px; margin: 6px 0 18px; }
+  .ficha { display: grid; gap: 12px; }
+  .ficha div { background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 14px 18px; }
+  .ficha b { display: block; color: var(--acento); }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 15px; background: #fff; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border: 1px solid var(--linea); }
+  th { background: #f1f1f6; }
+  blockquote { margin: 12px 0; padding: 14px 18px; background: #fff; border-left: 4px solid var(--acento);
+               border-radius: 0 12px 12px 0; font-size: 18px; }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  footer { color: var(--suave); font-size: 14px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<main>
+<section id="espejo-magico">
+  <h1>Espejo mágico</h1>
+  <p class="sub">Misión AI Flu · Análisis Económico con Inteligencia Artificial ·
+    Día D: exposición del 17/12/2026 · Web pública desde el 20/12/2026</p>
+
+  <p>Un espejo con la webcam del portátil en el que te vuelves invisible, dejas ecos de ti y lanzas
+    poderes con las manos. Se abre desde un enlace, no hay que instalar nada y se maneja solo con gestos.
+    La imagen se procesa en tu navegador: no se envía ni se guarda en ningún sitio.</p>
+  <a class="boton" href="index.html">Probar el espejo mágico</a>
+
+  <h2 id="ficha">Ficha previa</h2>
+  <div class="ficha">
+    <div><b>Objetivo</b>El día D existirá un espejo mágico que cualquier estudiante de la facultad abre desde
+      un enlace, con la webcam de su portátil y sin instalar nada: se vuelve invisible, deja ecos de sí mismo y
+      lanza poderes con las manos, todo manejado con gestos.</div>
+    <div><b>Por qué parece difícil</b>Somos estudiantes con nivel básico de programación: no sabíamos de visión artificial (seguir manos, recortar la silueta de una persona),
+      ni de hacer que funcione en tiempo real en un portátil normal, ni de publicarlo en la web; y nuestro primer
+      plan, forjar una espada en realidad aumentada con un iPhone en la cabeza, resultó demasiado grande para el
+      plazo.</div>
+    <div><b>Plan de ataque</b>Usar la IA como programador y profesor, pero midiendo cada paso con pruebas
+      automáticas y con datos reales de la cámara para no fiarnos de lo que "parece" que funciona; reaprovechar
+      lo construido para la forja (seguimiento de manos, gestos, medición de retrasos) en un proyecto más pequeño
+      y más vistoso; y probarlo con gente de fuera del curso en un stand con un contador de usos.</div>
+  </div>
+
+  <h2 id="antes-despues">Antes y después</h2>
+  <table>
+    <tr><th></th><th>Antes (30/11/2026)</th><th>Día D (17/12/2026) y después</th></tr>
+    <tr><td>Conocimientos</td><td>Python básico, ninguna experiencia en visión artificial</td>
+      <td>Un sistema de visión en tiempo real con seguimiento de manos, silueta, caras y gestos</td></tr>
+    <tr><td>Lo construido</td><td>Nada</td>
+      <td>Espejo mágico con 3 modos, menú con gestos y preguntas que se responden con el dedo, en Python y en el
+        navegador; 145 pruebas automáticas en Python y 28 en la web</td></tr>
+    <tr><td>Quién lo puede usar</td><td>Nadie</td>
+      <td>El 17/12, quien se puso delante de nuestro portátil en la exposición. Desde el 20/12, cualquiera con
+        <a href="index.html">el enlace</a> y una webcam</td></tr>
+    <tr><td>Uso real</td><td>Nadie</td>
+      <td>18 respuestas registradas el 17/12 entre las 16:40 y las 17:55, de estudiantes de 1.º, 2.º y 4.º</td></tr>
+  </table>
+
+  <h2 id="camino">El camino</h2>
+  <h3>Primer objetivo: una forja en realidad aumentada (30/11 a 01/12)</h3>
+  <p>La idea inicial era forjar una espada con movimientos reales: un iPhone sujeto a la cabeza manda su cámara
+    a un PC, que sigue las manos (martillo y tenazas), detecta los golpes y deforma una barra de metal sobre un
+    yunque virtual. Llegamos lejos, y cada obstáculo nos enseñó algo:</p>
+  <table>
+    <tr><th>Obstáculo</th><th>Qué pasaba (medido)</th><th>Cómo lo sorteamos</th></tr>
+    <tr><td>Los golpes no se contaban</td><td>0 golpes detectados: al bajar rápido la imagen sale movida y el
+      sistema pierde la mano de 3 a 5 fotogramas</td><td>El detector tolera huecos de hasta 0,3 s: 19 de 20 golpes, ninguno falso</td></tr>
+    <tr><td>La imagen del iPhone se congelaba</td><td>Se paraba al segundo</td>
+      <td>El iPhone pausa los vídeos que no se ven: el vídeo tiene que estar visible</td></tr>
+    <tr><td>Trompicones de 1 segundo</td><td>Con la wifi del móvil, una respuesta atascada paraba todo (8 % de los fotogramas)</td>
+      <td>Enviar 2 fotogramas a la vez: de 3,5 a 17,7 fotogramas por segundo y trompicones del 8 % al 1,8 %</td></tr>
+    <tr><td>Todo llegaba con retraso</td><td>120 ms de retraso en toda la imagen</td>
+      <td>El iPhone muestra su propia cámara y solo dibuja encima lo que calcula el PC</td></tr>
+    <tr><td>Las manos se intercambiaban</td><td>Martillo y tenazas confundidos 9 veces en una prueba</td>
+      <td>Decidir qué mano es cuál por su posición, no por la etiqueta del modelo: 0 intercambios</td></tr>
+    <tr><td>Sin realidad aumentada en Safari</td><td>El iPhone no sabe dónde está en la habitación</td>
+      <td>Primero un marcador impreso; después un yunque que se dibuja con las manos y se ancla a puntos del fondo</td></tr>
+  </table>
+  <p><b>El obstáculo que no se podía sortear a tiempo fue el alcance:</b> faltaban la fragua, el temple, el afilado,
+    la sala de pruebas y los gestos de control, unas 6 sesiones más con riesgo de llegar con todo a medias.
+    El 07/12/2026 decidimos reconducir.</p>
+
+  <h3>Reconducción: el espejo mágico (07/12)</h3>
+  <p>En lugar de empezar de cero, reaprovechamos lo que ya funcionaba (seguimiento de manos, gestos y la forma de
+    medir) para algo más pequeño, más vistoso y que se entiende en 3 segundos.</p>
+  <table>
+    <tr><th>Obstáculo</th><th>Qué pasaba (medido)</th><th>Cómo lo sorteamos</th></tr>
+    <tr><td>Efectos demasiado lentos</td><td>Los ecos tardaban 170 ms por fotograma (5 por segundo)</td>
+      <td>Medir qué parte tardaba y rehacerla: ecos a 17 ms, invisibilidad de 73 a 9 ms</td></tr>
+    <tr><td>El programa se cerraba</td><td>Al cambiar de modo con un gesto en mitad de un fotograma</td>
+      <td>El cambio de modo se aplica al terminar cada fotograma</td></tr>
+    <tr><td>Un puño abría el menú</td><td>Con la mano cerrada, pulgar e índice se tocan como en una pinza</td>
+      <td>La pinza exige el índice adelantado</td></tr>
+    <tr><td>Sin sombra se seguía viendo la silueta</td><td>Bordes mal recortados, cambios de luz y zonas del fondo nunca vistas</td>
+      <td>Ensanchar la silueta, igualar el brillo y reconstruir el fondo que falta</td></tr>
+    <tr><td>Con dos personas solo se veían dos manos</td><td>El modelo buscaba 2 manos</td>
+      <td>Opción "dos personas": hasta 4 manos emparejadas, una bola de energía para cada una</td></tr>
+    <tr><td>Solo funcionaba en nuestro portátil</td><td>Hacía falta Python y nuestras librerías</td>
+      <td>Rehacerlo para el navegador. Al principio la invisibilidad tardaba 120 ms por fotograma; midiendo
+        cada parte bajó a 14 ms (máscaras a un cuarto de tamaño, sin filtros lentos) y la silueta de 24 a 12 ms
+        usando la tarjeta gráfica</td></tr>
+  </table>
+
+  <h3>Qué hizo la IA y qué hicimos nosotros</h3>
+  <ul>
+    <li><b>La IA (Claude)</b> escribió el código, propuso soluciones y explicó cada decisión en lenguaje sencillo.</li>
+    <li><b>Nosotros</b> decidimos el objetivo, probamos todo con la cámara, detectamos los fallos (las manos que se
+      intercambiaban, el menú que se abría solo, la silueta que se seguía viendo) y decidimos cuándo reconducir.</li>
+    <li>Las cifras de esta página salen de mediciones reales anotadas en la bitácora del proyecto; ninguna es inventada.</li>
+  </ul>
+
+  <h2 id="contagio">Contagio</h2>
+  <p>En la exposición del 17/12 el espejo funcionó en el navegador de nuestro portátil con la webcam. Al terminar,
+    cada persona abría con las dos manos tres preguntas y las respondía apuntando con el dedo, sin tocar el
+    ordenador. Las respuestas se guardaron en un documento sin nombres ni imágenes. Resultado de las 18 respuestas:</p>
+  <table>
+    <tr><th>Pregunta</th><th>Respuestas</th></tr>
+    <tr><td>¿De qué curso eres?</td><td>1.º: 8 · 2.º: 4 · 4.º: 6</td></tr>
+    <tr><td>¿Cuál es el modelo de IA más avanzado ahora mismo? (opinión, sin respuesta correcta)</td>
+      <td>Claude (Anthropic): 11 · ChatGPT (OpenAI): 3 · Gemini (Google): 3 · Otro: 1</td></tr>
+    <tr><td>¿Has usado la IA para algún proyecto personal?</td><td>Sí: 17 · No: 1</td></tr>
+  </table>
+  <ul>
+    <li><b>Se lo pueden llevar:</b> desde el 20/12 el espejo está publicado y funciona en cualquier portátil con
+      webcam, sin instalar nada: <a href="index.html">probar el espejo mágico</a>.</li>
+    <li><b>La imagen no sale del navegador:</b> la cámara se procesa en el propio ordenador de quien lo usa.</li>
+  </ul>
+
+  <h2 id="frase-final">Frase final</h2>
+  <blockquote>El objetivo era que cualquier estudiante de la facultad pudiera volverse invisible y lanzar poderes con
+    las manos desde un enlace, sin instalar nada. El obstáculo era no saber programar visión artificial en tiempo
+    real, y que nuestro primer plan, una forja en realidad aumentada, no cabía en el plazo. Lo que hicimos fue
+    reconducir lo construido a un espejo mágico, medir y corregir cada fallo con la IA como programador, enseñarlo
+    en la exposición del 17/12, donde se registraron 18 respuestas de estudiantes de 1.º, 2.º y 4.º, y publicarlo
+    en una web abierta a cualquiera.</blockquote>
+
+  <footer>Código y bitácora completa del proyecto disponibles a petición del profesor.</footer>
+</section>
+</main>
+</body>
+</html>

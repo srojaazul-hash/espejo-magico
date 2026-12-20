@@ -1,0 +1,6 @@
+{
+  "name": "espejo-magico-web",
+  "private": true,
+  "type": "module",
+  "description": "Espejo mágico en el navegador. Pruebas de la lógica: node --test (desde esta carpeta)"
+}

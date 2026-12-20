@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espejo mágico</title>
+<style>
+  :root { color-scheme: dark; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; background: #000; color: #f2f2f2; overflow: hidden;
+               font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #camara { position: fixed; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+  #salida { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: contain; display: block; }
+  #inicio { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+            justify-content: center; gap: 18px; padding: 24px; text-align: center; background: #0b0b10; }
+  #inicio h1 { margin: 0; font-size: clamp(32px, 6vw, 56px); letter-spacing: -0.5px; }
+  #inicio p { margin: 0; max-width: 36em; color: #b9b9c6; }
+  .modos { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; color: #d9d9e4; }
+  .modos span { border: 1px solid #343447; border-radius: 999px; padding: 6px 14px; }
+  button { font: inherit; font-size: 20px; padding: 14px 34px; border-radius: 12px; border: 0;
+           background: #ff8a1d; color: #1a0d00; font-weight: 700; cursor: pointer; }
+  button:disabled { opacity: 0.6; cursor: wait; }
+  #estado-inicio { min-height: 1.4em; color: #b9b9c6; max-width: 36em; }
+  #estado-inicio.error { color: #ff8f80; }
+  .nota { font-size: 13px; color: #82829a; max-width: 40em; }
+  #hud { position: fixed; inset: 0; pointer-events: none; }
+  .sombra { text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+  #modo { position: absolute; top: 14px; left: 18px; font-size: 28px; font-weight: 800; color: #ffd000; }
+  #opciones { position: absolute; top: 52px; left: 18px; color: #e0e0e0; }
+  #fondo { position: absolute; top: 76px; left: 18px; color: #c8c8c8; font-size: 14px; }
+  #visitantes { position: absolute; top: 16px; right: 18px; font-size: 14px; color: #e0e0e0; }
+  #completa { position: absolute; top: 40px; right: 18px; pointer-events: auto; font-size: 13px;
+              padding: 6px 12px; background: rgba(255,255,255,0.15); color: #fff; font-weight: 500; }
+  #ayuda { position: absolute; bottom: 40px; left: 18px; right: 18px; color: #dcdcdc; }
+  #pista { position: absolute; bottom: 14px; left: 18px; color: #bdbdbd; font-size: 14px; }
+  #datos { position: absolute; bottom: 64px; left: 18px; font: 13px ui-monospace, Consolas, monospace; color: #fff; }
+  #aviso { position: absolute; top: 45%; left: 0; right: 0; text-align: center; font-size: 44px; font-weight: 800; color: #ffd000; }
+  #menu { position: absolute; top: 108px; left: 18px; background: rgba(0,0,0,0.66); border-radius: 14px;
+          padding: 14px 20px; min-width: 280px; }
+  #menu-titulo { color: #ffd000; font-weight: 800; font-size: 19px; margin-bottom: 6px; }
+  #menu-lineas { margin: 0; padding: 0; list-style: none; font-size: 17px; }
+  #menu-lineas li { padding: 3px 0; }
+  #menu-pie { margin-top: 8px; color: #b9b9b9; font-size: 14px; }
+  /* Preguntas finales: se responden con la punta del índice (cursor), manteniéndolo 1 s. */
+  #preguntas { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  #pregunta-cabecera { position: absolute; top: 5%; left: 6%; right: 6%; text-align: center; }
+  #pregunta-num { color: #ffd000; font-weight: 700; font-size: 18px; margin-bottom: 6px; }
+  #pregunta-texto { font-size: clamp(26px, 4.4vw, 54px); font-weight: 800; line-height: 1.15; }
+  #pregunta-pista { color: #d0d0d0; font-size: 16px; margin-top: 10px; }
+  .respuesta { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center;
+               padding: 10px; box-sizing: border-box; border-radius: 22px; background: rgba(15,15,25,0.72);
+               border: 3px solid rgba(255,255,255,0.35); font-size: clamp(22px, 3.4vw, 44px); font-weight: 800;
+               overflow: hidden; }
+  .respuesta span { position: relative; }
+  .respuesta .relleno { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: rgba(255,208,0,0.45); }
+  .respuesta.sobre { border-color: #ffd000; }
+  #cursor { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%;
+            background: rgba(255,208,0,0.9); border: 4px solid #fff; box-shadow: 0 0 14px #000; }
+  #gracias { position: absolute; top: 40%; left: 0; right: 0; text-align: center; font-size: clamp(32px, 5vw, 64px);
+             font-weight: 800; color: #ffd000; }
+</style>
+</head>
+<body>
+<video id="camara" playsinline muted autoplay></video>
+<canvas id="salida" aria-label="Imagen del espejo con los efectos"></canvas>
+
+<div id="inicio">
+  <h1>Espejo mágico</h1>
+  <p>Ponte delante de la webcam. Vuélvete invisible, deja ecos de ti y lanza poderes con las manos.
+     Todo se maneja con gestos.</p>
+  <div class="modos"><span>Invisibilidad</span><span>Ecos</span><span>Poderes</span></div>
+  <button id="empezar">Empezar</button>
+  <div id="estado-inicio"></div>
+  <p class="nota">Pinza (pulgar con índice) 1 segundo: abre el menú. Con el menú abierto, enseña de 1 a 5 dedos
+     para elegir y haz otra pinza para cambiar de modo. Al final, con el menú abierto, enseña las dos manos
+     abiertas y responde 3 preguntas apuntando con el dedo. La imagen de la cámara se procesa solo en tu
+     navegador: no se envía ni se guarda en ningún sitio.</p>
+</div>
+
+<div id="hud" class="sombra" hidden>
+  <div id="modo"></div>
+  <div id="opciones"></div>
+  <div id="fondo"></div>
+  <div id="visitantes"></div>
+  <button id="completa">Pantalla completa</button>
+  <div id="menu" hidden>
+    <div id="menu-titulo"></div>
+    <ul id="menu-lineas"></ul>
+    <div id="menu-pie">Pinza: siguiente modo<br>Dos manos abiertas: preguntas finales</div>
+  </div>
+  <div id="aviso" hidden></div>
+  <div id="datos" hidden></div>
+  <div id="ayuda"></div>
+  <div id="pista">Pinza 1 s: menú · con el menú abierto, dos manos abiertas: preguntas · teclas: 1 2 3, espacio, e preguntas, r descargar respuestas, d datos, p pantalla completa</div>
+</div>
+
+<div id="preguntas" class="sombra" hidden>
+  <div id="pregunta-cabecera">
+    <div id="pregunta-num"></div>
+    <div id="pregunta-texto"></div>
+    <div id="pregunta-pista">Apunta con el dedo índice y mantenlo 1 segundo sobre tu respuesta</div>
+  </div>
+  <div id="respuestas"></div>
+  <div id="gracias" hidden>¡Gracias por responder!</div>
+  <div id="cursor" hidden></div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+<script>
+  // Si el programa no ha llegado a cargarse, el botón explica por qué en vez de no hacer nada.
+  // Lo más habitual: abrir index.html con doble clic (file://). Los navegadores no dejan cargar
+  // módulos de JavaScript ni usar la cámara así: hace falta abrirlo desde un servidor.
+  (function () {
+    var estado = document.getElementById("estado-inicio");
+    function explicar() {
+      estado.classList.add("error");
+      if (location.protocol === "file:") {
+        estado.innerHTML = "Así no puede arrancar: has abierto el archivo directamente y el navegador no deja " +
+          "usar la cámara ni cargar el programa. Arranca el servidor y abre <b>http://localhost:8000</b>.";
+      } else {
+        estado.textContent = "El programa no se ha cargado. Comprueba la conexión a internet (los modelos de " +
+          "MediaPipe se descargan de jsDelivr) y recarga la página.";
+      }
+    }
+    if (location.protocol === "file:") explicar();
+    document.getElementById("empezar").addEventListener("click", function () {
+      if (!window.espejoCargado) explicar();
+    });
+  })();
+</script>
+</body>
+</html>
